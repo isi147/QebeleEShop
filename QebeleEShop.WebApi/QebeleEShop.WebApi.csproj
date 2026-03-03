@@ -17,8 +17,4 @@
     <ProjectReference Include="..\QebeleEShop.DAL\QebeleEShop.DAL.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Infrastructure\Middlewares\" />
-  </ItemGroup>
-
 </Project>

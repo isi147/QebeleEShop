@@ -9,14 +9,16 @@ namespace QebeleEShop.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = $"{UserRoles.Admin}")]
+    [Authorize(Roles = $"{UserRoles.Admin},{UserRoles.Customer}")]
     public class CategoryController : BaseController
     {
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryCommandRequest request)
         {
             return Ok(await Sender.Send(request));
         }
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAllCategories([FromQuery] GetAllCategoryQueryRequest request)
         {
